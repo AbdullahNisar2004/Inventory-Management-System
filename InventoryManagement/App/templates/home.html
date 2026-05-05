@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center mb-16">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-emerald-50 text-emerald-600 mb-6 shadow-inner ring-8 ring-emerald-50/30">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+        </div>
+        <h1 class="text-5xl font-black text-gray-900 tracking-tight mb-4">
+            Grace <span class="text-emerald-600">SuperStore</span>
+        </h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        
+        <a href="{% url 'displayproducts' %}" class="group relative bg-white rounded-[3rem] p-10 border border-gray-100 shadow-2xl shadow-emerald-100/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-emerald-200/60 overflow-hidden">
+            <div class="relative z-10">
+                <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-emerald-200 group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900 mb-2">Inventory</h2>
+                <p class="text-gray-500 font-medium leading-relaxed mb-6">Manage products, update stock levels, and monitor pricing across your store.</p>
+                <span class="inline-flex items-center text-emerald-600 font-black text-sm uppercase tracking-widest group-hover:gap-2 transition-all">
+                    Manage Products
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                </span>
+            </div>
+            <div class="absolute -right-8 -bottom-8 text-gray-50 group-hover:text-emerald-50/50 transition-colors duration-500">
+                <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+            </div>
+        </a>
+
+        <a href="{% url 'displaysuppliers' %}" class="group relative bg-white rounded-[3rem] p-10 border border-gray-100 shadow-2xl shadow-emerald-100/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-emerald-200/60 overflow-hidden">
+            <div class="relative z-10">
+                <div class="w-16 h-16 bg-emerald-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-emerald-200 group-hover:scale-110 transition-transform duration-500">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900 mb-2">Suppliers</h2>
+                <p class="text-gray-500 font-medium leading-relaxed mb-6">Handle vendor relationships, contact directory, and supply chain logistics.</p>
+                <span class="inline-flex items-center text-emerald-600 font-black text-sm uppercase tracking-widest group-hover:gap-2 transition-all">
+                    Manage Suppliers
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+                </span>
+            </div>
+            <div class="absolute -right-8 -bottom-8 text-gray-50 group-hover:text-emerald-50/50 transition-colors duration-500">
+                <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            </div>
+        </a>
+
+    </div>
+</div>
+{% endblock %}

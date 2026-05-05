@@ -1,0 +1,82 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Grace Inventory{% endblock %}</title>
+    {% tailwind_css %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <div class="flex items-center gap-2">
+                    <div class="bg-emerald-500 p-2 rounded-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gray-800 tracking-tight">Grace<span class="text-emerald-500">SuperStore</span></span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="{% url 'home' %}" class="text-emerald-600 hover:text-emerald-700 transition">Home</a>
+                    <a href="{% url 'displayproducts' %}" class="text-gray-500 hover:text-emerald-600 transition">Products</a>
+                    <a href="{% url 'displaysuppliers' %}" class="text-gray-500 hover:text-emerald-600 transition">Suppliers</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    {% if user.is_authenticated %}
+                        <div class="hidden sm:flex flex-col text-right">
+                            <span class="text-[10px] font-black text-green-500 uppercase tracking-widest">Active User: <span class= "text-gray-950">{{ user.username }}</span></span> 
+                            <form method="POST" action="{% url 'logout' %}" class="inline">
+                                {% csrf_token %}
+                                <button type="submit" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-2.5 rounded-full text-sm font-semibold transition duration-300">
+                                    Log Out
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="text-gray-600 hover:text-emerald-600 font-medium transition">Login</a>
+                        <a href="{% url 'register' %}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-md shadow-emerald-200 transition duration-300">
+                            Register
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="fixed top-24 left-1/2 -translate-x-1/2 z-60 space-y-3 max-w-md w-full px-4 text-center">        
+        {% for message in messages %}
+            <div class="p-4 rounded-2xl shadow-2xl border backdrop-blur-md flex items-center justify-center gap-3 animate-bounce-in transition-all duration-500
+                {% if message.tags == 'success' %} bg-emerald-500/90 border-emerald-400 text-white
+                {% elif message.tags == 'error' %} bg-rose-500/90 border-rose-400 text-white
+                {% else %} bg-white/90 border-gray-100 text-gray-800 {% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="text-sm font-bold">{{ message }}</span>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}    
+    
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-white py-8 border-t border-gray-100 mt-20">
+        <div class="text-center text-gray-400 text-sm">
+            &copy; 2024 Grace SuperStore Inventory System. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

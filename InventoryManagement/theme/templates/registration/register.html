@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    
+    <div class="max-w-lg w-full bg-white rounded-[2.5rem] shadow-2xl shadow-emerald-100/40 border border-gray-100 p-8 sm:p-12">
+        
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-50 mb-4 ring-8 ring-emerald-50/50">
+                <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+            </div>
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Create Account</h1>
+        </div>
+
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+            
+            <div class="space-y-4 registration-form">
+                {{ form.as_p }}
+            </div>
+
+            <div class="pt-6 space-y-4">
+                <button type="submit" class="w-full flex justify-center items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-200 transition-all transform hover:-translate-y-0.5 active:scale-95">
+                    Create Account
+                </button>
+                
+                <a href="{% url 'home' %}" class="w-full flex justify-center items-center text-gray-500 hover:text-gray-700 font-bold py-4 rounded-2xl border border-gray-200 hover:bg-gray-50 transition-all">
+                    Cancel
+                </a>
+            </div>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+            <p class="text-sm text-gray-500 font-medium">
+                Already have an account? 
+                <a href="{% url 'login' %}" class="font-bold text-emerald-600 hover:text-emerald-700 hover:underline transition-all">
+                    LogIn here
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Find the form container
+        const formContainer = document.querySelector('.registration-form');
+        
+        // Remove Django's default <p> tags but keep the content for cleaner styling
+        // (Optional: Tailwind handles them fine, but we style the children)
+        
+        // Style Inputs
+        const inputs = formContainer.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add(
+                'w-full', 'px-5', 'py-3.5', 'rounded-xl', 'border', 'border-gray-200', 
+                'bg-gray-50', 'focus:bg-white', 'focus:ring-2', 'focus:ring-emerald-500', 
+                'focus:border-emerald-500', 'transition-all', 'outline-none', 'text-gray-900',
+                'text-sm', 'font-medium', 'mt-1', 'mb-4'
+            );
+        });
+
+        // Style Labels
+        const labels = formContainer.querySelectorAll('label');
+        labels.forEach(label => {
+            label.classList.add('block', 'text-xs', 'font-bold', 'text-gray-700', 'uppercase', 'tracking-wider', 'ml-1');
+        });
+
+        // Style Help Text (Django often adds this for passwords)
+        const helpText = formContainer.querySelectorAll('.helptext');
+        helpText.forEach(text => {
+            text.classList.add('block', 'text-[10px]', 'text-gray-400', 'mb-4', 'ml-1', 'leading-relaxed');
+        });
+    });
+</script>
+{% endblock %}

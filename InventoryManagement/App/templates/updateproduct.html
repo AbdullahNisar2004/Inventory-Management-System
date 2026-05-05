@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    
+    <div class="mb-10 text-center">
+        <a href="{% url 'displayproducts' %}" class="inline-flex items-center text-sm font-bold text-emerald-600 hover:text-emerald-700 transition mb-3 group">
+            <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            Back
+        </a>
+        <h1 class="text-4xl font-black text-gray-900 tracking-tight">Edit Product Details</h1>
+    </div>
+
+    <div class="bg-white rounded-[3rem] shadow-2xl shadow-emerald-100/40 border border-gray-100 overflow-hidden">
+        <div class="p-8 md:p-14">
+            <form method="post" enctype="multipart/form-data" class="space-y-8">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 gap-y-2 product-edit-form">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="submit" class="w-full sm:flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-200 transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                        Update Product
+                    </button>
+                    
+                    <a href="{% url 'displayproducts' %}" class="w-full sm:w-auto px-10 py-4 text-gray-400 hover:text-gray-600 font-bold rounded-2xl border border-gray-100 hover:bg-gray-50 transition-all text-center">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const formContainer = document.querySelector('.product-edit-form');
+        
+        // Target all Django-generated inputs
+        const inputs = formContainer.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add(
+                'w-full', 'px-6', 'py-4', 'rounded-2xl', 'border', 'border-gray-200', 
+                'bg-gray-50', 'focus:bg-white', 'focus:ring-2', 'focus:ring-emerald-500', 
+                'focus:border-transparent', 'transition-all', 'outline-none', 'text-gray-800',
+                'font-semibold', 'placeholder-gray-300', 'mt-1'
+            );
+        });
+
+        // Target all Labels
+        const labels = formContainer.querySelectorAll('label');
+        labels.forEach(label => {
+            label.classList.add('block', 'text-xs', 'font-black', 'text-gray-400', 'uppercase', 'tracking-[0.2em]', 'mb-2', 'ml-2', 'mt-4');
+        });
+
+        // Style help text (if any)
+        const helpTexts = formContainer.querySelectorAll('.helptext');
+        helpTexts.forEach(text => {
+            text.classList.add('text-[10px]', 'text-gray-400', 'ml-2', 'mt-1', 'block');
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    
+    <div class="mb-10 text-center">
+        <a href="{% url 'displaysuppliers' %}" class="inline-flex items-center text-sm font-bold text-emerald-600 hover:text-emerald-700 transition mb-3 group">
+            <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            Back
+        </a>
+        <h1 class="text-4xl font-black text-gray-900 tracking-tight">Add New Supplier</h1>
+    </div>
+
+    <div class="bg-white rounded-[3rem] shadow-2xl shadow-emerald-100/40 border border-gray-100 overflow-hidden">
+        <div class="p-8 md:p-14">
+            <form method="post" class="space-y-8">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 gap-y-6 supplier-form-fields">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="submit" class="w-full sm:flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-200 transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                        Register
+                    </button>
+                    
+                    <a href="{% url 'displaysuppliers' %}" class="w-full sm:w-auto px-8 py-4 text-gray-400 hover:text-gray-600 font-bold rounded-2xl border border-gray-100 hover:bg-gray-50 transition-all text-center">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-8 bg-emerald-50 rounded-2xl p-4 flex items-center gap-3 border border-emerald-100">
+        <p class="text-sm text-emerald-800 font-medium">
+            Make sure to double-check the <strong>Contact Number</strong> before saving to ensure seamless communication.
+        </p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const fields = document.querySelector('.supplier-form-fields');
+        
+        // Target all generated inputs/selects/textareas
+        const inputs = fields.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add(
+                'w-full', 'px-6', 'py-4', 'rounded-2xl', 'border', 'border-gray-200', 
+                'bg-gray-50', 'focus:bg-white', 'focus:ring-2', 'focus:ring-emerald-500', 
+                'focus:border-transparent', 'transition-all', 'outline-none', 'text-gray-800',
+                'font-semibold', 'placeholder-gray-300'
+            );
+        });
+
+        // Target all Labels
+        const labels = fields.querySelectorAll('label');
+        labels.forEach(label => {
+            label.classList.add('block', 'text-xs', 'font-black', 'text-gray-400', 'uppercase', 'tracking-[0.2em]', 'mb-2', 'ml-2');
+        });
+
+        // Clean up Django's <p> spacing
+        const pTags = fields.querySelectorAll('p');
+        pTags.forEach(p => {
+            p.classList.add('mb-4');
+        });
+    });
+</script>
+{% endblock %}

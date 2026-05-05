@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+        <div>
+            <a href="{% url 'home' %}" class="text-xs font-bold text-emerald-600 uppercase tracking-widest hover:text-emerald-700 transition flex items-center gap-2 mb-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Back
+            </a>
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight">Store Suppliers</h1>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+            <a href="{% url 'searchsupplier' %}" class="bg-white border border-gray-200 text-gray-700 px-6 py-3 rounded-2xl font-bold text-sm hover:bg-gray-50 transition shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Search
+            </a>
+            <a href="{% url 'addsupplier' %}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3 rounded-2xl font-bold text-sm shadow-lg shadow-emerald-100 transition transform hover:-translate-y-0.5 active:scale-95">
+                + Add Supplier
+            </a>
+        </div>    </div>
+
+    <div class="grid grid-cols-1 gap-6">
+        {% for supplier in page_obj %}
+        <div class="bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
+            <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-emerald-50 text-emerald-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter">
+                            {{ supplier.supply_product }}
+                        </span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 tracking-tight mb-1">{{ supplier.name }}</h3>
+                    <div class="flex flex-wrap gap-x-6 gap-y-2">
+                        <p class="text-sm font-medium text-emerald-600 flex items-center gap-1">
+                            <span class="text-gray-400 font-bold">Contact:</span> {{ supplier.contact_number }}
+                        </p>
+                        <p class="text-sm font-medium text-gray-500 flex items-center gap-1">
+                            <span class="text-gray-400 font-bold">Location:</span> {{ supplier.address }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 border-t md:border-t-0 pt-4 md:pt-0">
+                    <a href="{% url 'updatesupplier' supplier.id %}" class="px-6 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-bold hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-200 transition">
+                        Edit Profile
+                    </a>
+                    <a href="{% url 'deletesupplier' supplier.id %}" class="px-6 py-2.5 rounded-xl border border-transparent text-rose-400 text-sm font-bold hover:text-rose-600 hover:bg-rose-50 transition">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="py-20 text-center bg-gray-50 rounded-[3rem] border-2 border-dashed border-gray-200">
+            <p class="text-gray-400 font-bold uppercase tracking-widest text-sm">No Suppliers Registered</p>
+            <a href="{% url 'addsupplier' %}" class="mt-4 inline-block text-emerald-600 font-bold hover:underline underline-offset-4">Add your first supplier &rarr;</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="mt-16 flex flex-col items-center">
+        <div class="inline-flex items-center gap-4 bg-white px-6 py-3 rounded-2xl shadow-sm border border-gray-100">
+            {% if page_obj.has_previous %}
+                <a href="?page={{page_obj.previous_page_number}}" class="text-emerald-600 hover:scale-110 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            {% endif %}
+            
+            <span class="text-sm font-bold text-gray-700">
+                Page <span class="text-emerald-600">{{page_obj.number}}</span> of {{page_obj.paginator.num_pages}}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{page_obj.next_page_number}}" class="text-emerald-600 hover:scale-110 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    
+    <div class="mb-10 text-center">
+        <a href="{% url 'displaysuppliers' %}" class="inline-flex items-center text-sm font-bold text-emerald-600 hover:text-emerald-700 transition mb-3 group">
+            <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            Back
+        </a>
+        
+        <div class="flex flex-col items-center">
+            <div class="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center text-3xl font-black shadow-inner mb-4 ring-8 ring-emerald-50/30">
+                {{ supplier.name|first|upper }}
+            </div>
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight">Update Supplier</h1>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[3rem] shadow-2xl shadow-emerald-100/40 border border-gray-100 overflow-hidden">
+        <div class="p-8 md:p-14">
+            <form method="post" class="space-y-8">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 gap-y-2 supplier-update-form">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="submit" class="w-full sm:flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-200 transition-all transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                        Save Changes
+                    </button>
+                    
+                    <a href="{% url 'displaysuppliers' %}" class="w-full sm:w-auto px-10 py-4 text-gray-400 hover:text-gray-600 font-bold rounded-2xl border border-gray-100 hover:bg-gray-50 transition-all text-center">
+                        Discard
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const formFields = document.querySelector('.supplier-update-form');
+        
+        // Transform standard Django fields into Modern UI inputs
+        const inputs = formFields.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add(
+                'w-full', 'px-6', 'py-4', 'rounded-2xl', 'border', 'border-gray-200', 
+                'bg-gray-50', 'focus:bg-white', 'focus:ring-2', 'focus:ring-emerald-500', 
+                'focus:border-transparent', 'transition-all', 'outline-none', 'text-gray-800',
+                'font-semibold', 'placeholder-gray-300', 'mt-1'
+            );
+        });
+
+        // Style Labels to look like premium dashboard headers
+        const labels = formFields.querySelectorAll('label');
+        labels.forEach(label => {
+            label.classList.add('block', 'text-xs', 'font-black', 'text-gray-400', 'uppercase', 'tracking-[0.2em]', 'mb-2', 'ml-2', 'mt-6');
+        });
+    });
+</script>
+{% endblock %}

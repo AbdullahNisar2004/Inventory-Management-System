@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+            <a href="{% url 'home' %}" class="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition flex items-center gap-1 mb-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Back
+            </a>
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight">Product Inventory</h1>
+            <p class="text-gray-500 font-medium mt-1">Manage stock levels, pricing, and product details.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+            <a href="{% url 'searchproduct' %}" class="bg-white border border-gray-200 text-gray-700 px-6 py-3 rounded-2xl font-bold text-sm hover:bg-gray-50 transition shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Search
+            </a>
+            <a href="{% url 'addproduct' %}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3 rounded-2xl font-bold text-sm shadow-lg shadow-emerald-100 transition transform hover:-translate-y-0.5 active:scale-95">
+                + Add Product
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {% for product in page_obj %}
+        <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+            
+            <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="{{product.name}}">
+                {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-gray-300">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                {% endif %}
+
+                {% if product.stockquantity <= product.stock_level %}
+                    <div class="absolute top-4 left-4 bg-rose-500 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg animate-pulse">
+                        LOW STOCK
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="p-6 grow">
+                <div class="flex justify-between items-start mb-1">
+                    <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest">{{ product.brand }}</span>
+                    <span class="text-xs font-bold text-gray-400">{{ product.stockquantity }} {{ product.unit }}</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 leading-tight mb-4">{{ product.name }}</h3>
+                
+                <div>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Supplier : {{product.supplier}}</p>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-gray-50">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Sale Price</p>
+                        <p class="text-xl font-black text-gray-900">Rs{{ product.selling_price }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">Purchase Price</p>
+                        <p class="text-sm font-bold text-gray-500">Rs{{ product.purchase_price }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-gray-50/50 flex gap-2">
+                <a href="{% url 'addstock' product.id %}" class="flex-1 bg-white border border-gray-200 text-gray-700 text-[10px] font-black text-center py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition tracking-tighter uppercase">
+                    + Stock
+                </a>
+                <a href="{% url 'reducestock' product.id %}" class="flex-1 bg-white border border-gray-200 text-gray-700 text-[10px] font-black text-center py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 transition tracking-tighter uppercase">
+                    - Stock
+                </a>
+            </div>
+
+            <div class="px-6 pb-6 flex gap-4 pt-2">
+                <a href="{% url 'updateproduct' product.id %}" class="text-xs font-bold text-emerald-400 hover:text-emerald-600 transition">Edit Details</a>
+                <a href="{% url 'deleteproduct' product.id %}" class="text-xs font-bold text-red-400 hover:text-red-600 transition">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-16 flex flex-col items-center">
+        <div class="inline-flex items-center gap-4 bg-white px-6 py-3 rounded-2xl shadow-sm border border-gray-100">
+            {% if page_obj.has_previous %}
+                <a href="?page={{page_obj.previous_page_number}}" class="text-emerald-600 hover:scale-110 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            {% endif %}
+            
+            <span class="text-sm font-bold text-gray-700">
+                Page <span class="text-emerald-600">{{page_obj.number}}</span> of {{page_obj.paginator.num_pages}}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{page_obj.next_page_number}}" class="text-emerald-600 hover:scale-110 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
